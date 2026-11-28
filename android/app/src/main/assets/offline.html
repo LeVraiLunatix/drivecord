@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drivecord</title>
+<style>
+  /* KitCord tokens (kitcord/tokens/tokens.json). */
+  @font-face { font-family: Bricolage; src: url(fonts/bricolage.woff2) format("woff2"); font-weight: 200 800; }
+  @font-face { font-family: Instrument; src: url(fonts/instrument.woff2) format("woff2"); font-weight: 400 700; }
+  html, body { margin: 0; height: 100%; background: #060509; color: #f3f1fa; font: 17px/1.5 Instrument, system-ui, sans-serif; }
+  body { display: grid; place-items: center; text-align: center; overflow: hidden; }
+  body::after { content: ""; position: fixed; left: -30%; right: -30%; bottom: -35%; height: 70%; pointer-events: none;
+    background: radial-gradient(closest-side, rgba(242, 237, 255, .55), rgba(141, 120, 255, .35) 40%, rgba(255, 176, 138, .12) 70%, transparent); }
+  main { position: relative; z-index: 1; padding: 0 32px; }
+  h1 { font: 700 30px/1.1 Bricolage, Instrument, sans-serif; margin: 0 0 12px; }
+  p { color: #9a95b4; margin: 0 0 28px; }
+  a { display: inline-block; line-height: 48px; padding: 0 28px; border-radius: 999px;
+    background: #f2edff; color: #060509; font-weight: 600; text-decoration: none; }
+</style>
+<main>
+  <h1>Pas de connexion</h1>
+  <p>Drivecord a besoin d’Internet. L’app se recharge toute seule dès que le réseau revient.</p>
+  <a href="__SERVER__">Réessayer</a>
+</main>
+<script>addEventListener("online", () => location.replace("__SERVER__"));</script>
+</html>

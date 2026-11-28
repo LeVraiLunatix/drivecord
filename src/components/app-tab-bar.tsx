@@ -59,25 +59,17 @@ function TabBarInner() {
 
   return (
     <nav
-      className="fixed inset-x-0 bottom-0 z-[60]"
-      style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
+      className="pointer-events-none fixed inset-x-0 bottom-0 z-[60] px-3"
+      style={{ paddingBottom: "calc(env(safe-area-inset-bottom) + 0.5rem)" }}
     >
-      <div
-        className="mx-auto flex max-w-xl items-stretch justify-around border-t border-white/10 px-1"
-        style={{
-          background:
-            "linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0) 60%), rgba(12,12,20,0.55)",
-          backdropFilter: "blur(32px) saturate(190%)",
-          WebkitBackdropFilter: "blur(32px) saturate(190%)",
-          boxShadow: "inset 0 1px 0 rgba(255,255,255,0.14)",
-        }}
-      >
+      <div className="cord-glass pointer-events-auto relative mx-auto flex max-w-xl items-stretch justify-around rounded-full px-1.5">
         {TABS.map((tab) => {
           const active = tab.isActive(pathname, section);
           return (
             <button
               key={tab.id}
               onClick={() => router.push(tab.href)}
+              aria-current={active ? "page" : undefined}
               className="relative flex flex-1 flex-col items-center gap-0.5 px-1 pt-2 pb-1.5"
             >
               <motion.span
@@ -88,16 +80,16 @@ function TabBarInner() {
                 {active && (
                   <motion.span
                     layoutId="tab-glow"
-                    className="absolute inset-0 -m-1.5 rounded-full bg-primary/20"
+                    className="absolute -inset-x-3.5 -inset-y-0.5 rounded-full bg-[color-mix(in_srgb,var(--cord-light-mid)_28%,transparent)]"
                     transition={{ type: "spring", stiffness: 400, damping: 32 }}
                   />
                 )}
                 <tab.icon
-                  className={cn("relative size-[22px] transition-colors", active ? "text-primary" : "text-white/55")}
+                  className={cn("relative size-[22px] transition-colors", active ? "text-[var(--cord-text)]" : "text-[var(--cord-dim)]")}
                   strokeWidth={active ? 2.4 : 2}
                 />
               </motion.span>
-              <span className={cn("text-[10px] font-medium transition-colors", active ? "text-primary" : "text-white/55")}>
+              <span className={cn("text-[10px] font-medium transition-colors", active ? "text-[var(--cord-text)]" : "text-[var(--cord-dim)]")}>
                 {tab.label}
               </span>
             </button>

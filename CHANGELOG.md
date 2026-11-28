@@ -7,6 +7,11 @@
   à chaque changement notable.
 -->
 
+## Un accueil tout neuf, et Drivecord arrive sur Android
+
+- **Écran d'accueil de l'app** aux couleurs de KitCord : nouveau logo, titre et lumière douce.
+- **Android** : une première bêta est disponible sur la page des versions.
+
 ## Personnalise ton drive, et fini les effets en trop
 
 🎨 **Un fond identique pour tout le monde, et toi tu choisis le tien.**

@@ -15,6 +15,15 @@
       "*.googleusercontent.com"
     ]
   },
+  "android": {
+    "backgroundColor": "#060509",
+    "includePlugins": [
+      "@aparajita/capacitor-biometric-auth",
+      "@capacitor/app",
+      "@capacitor/filesystem",
+      "@capacitor/local-notifications"
+    ]
+  },
   "ios": {
     "contentInset": "never",
     "backgroundColor": "#0a0a0a",

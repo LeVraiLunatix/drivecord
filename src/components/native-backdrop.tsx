@@ -1,6 +1,7 @@
 "use client";
 
-import { useIsNativeApp } from "@/lib/use-platform";
+import { Glow } from "@/kitcord";
+import { isAndroidApp, useIsNativeApp } from "@/lib/use-platform";
 
 /**
  * Ambient colour backdrop for the iOS app.
@@ -15,6 +16,14 @@ import { useIsNativeApp } from "@/lib/use-platform";
 export function NativeBackdrop() {
   const native = useIsNativeApp();
   if (!native) return null;
+  // Android: the suite's bottom light (KitCord), still, to spare the WebView.
+  if (isAndroidApp()) {
+    return (
+      <div aria-hidden className="native-backdrop">
+        <Glow calm sparks={false} cursor={false} />
+      </div>
+    );
+  }
 
   return (
     <div aria-hidden className="native-backdrop">

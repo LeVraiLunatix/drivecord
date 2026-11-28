@@ -41,6 +41,15 @@ export function isNativeApp(): boolean {
   return Boolean(cap?.isNativePlatform?.());
 }
 
+/** True inside the Android app (not iOS, not a browser on Android). */
+export function isAndroidApp(): boolean {
+  if (typeof window === "undefined") return false;
+  const cap = (window as unknown as {
+    Capacitor?: { getPlatform?: () => string };
+  }).Capacitor;
+  return cap?.getPlatform?.() === "android";
+}
+
 /**
  * True inside the Tauri desktop shell (`drivecord-desktop`). Tauri 2 injects
  * `window.__TAURI_INTERNALS__` into every webview it controls — including the

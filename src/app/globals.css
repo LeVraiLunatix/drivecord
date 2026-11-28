@@ -537,6 +537,10 @@ html.is-desktop .drive-nav { width: min(1180px, calc(100% - 2 * var(--cord-space
   position: fixed; left: 50%; translate: -50% 0; z-index: 35; max-width: calc(100vw - 1.5rem);
   bottom: calc(env(safe-area-inset-bottom, 0px) + 1.75rem); border-radius: 999px;
 }
+/* Barre d'onglets web de l'app (Android) : le dock passe au-dessus. */
+html.is-native:not(.native-tabs) .drive-dock { bottom: calc(env(safe-area-inset-bottom, 0px) + 5.5rem); }
+html.is-android body { background: var(--cord-ink) !important; }
+html.is-android .native-backdrop { background: var(--cord-ink); }
 html.native-tabs .drive-dock { bottom: calc(var(--tabbar-clear) + 0.75rem); }
 html.is-native:not(.native-tabs) .drive-dock { bottom: calc(80px + env(safe-area-inset-bottom) + 0.75rem); }
 /* Le contenu défile jusque sous le dock : on réserve sa hauteur. */

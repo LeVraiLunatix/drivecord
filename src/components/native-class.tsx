@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { isNativeApp } from "@/lib/use-platform";
+import { isAndroidApp, isNativeApp } from "@/lib/use-platform";
 
 /**
  * Adds `is-native` to <html> when running inside the iOS app, so we can apply
@@ -11,6 +11,7 @@ import { isNativeApp } from "@/lib/use-platform";
 export function NativeClass() {
   React.useEffect(() => {
     if (isNativeApp()) document.documentElement.classList.add("is-native");
+    if (isAndroidApp()) document.documentElement.classList.add("is-android");
   }, []);
   return null;
 }

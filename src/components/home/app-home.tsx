@@ -4,14 +4,15 @@ import * as React from "react";
 import Link from "next/link";
 import { motion, useReducedMotion, type Variants } from "motion/react";
 import {
-  CloudUpload,
   ArrowRight,
   Lock,
   Infinity as InfinityIcon,
   Smartphone,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import DarkVeil from "@/components/ui/dark-veil";
+import { AuthBackground } from "@/components/auth/auth-background";
+import { DrivecordLogo } from "@/components/drivecord-logo";
+import { Accent } from "@/kitcord";
 
 /**
  * Dedicated home screen for the NATIVE APP (logged-out users).
@@ -38,19 +39,10 @@ export function AppHome() {
   const reduce = useReducedMotion();
   const v = reduce ? {} : undefined;
 
+  // KitCord is dark: forced here like on the web landing.
   return (
-    <div className="relative flex min-h-[100dvh] flex-col overflow-hidden bg-background">
-      {/* Animated background */}
-      <DarkVeil
-        className="-z-10"
-        hueShift={0}
-        speed={0.4}
-        warpAmount={0.5}
-        noiseIntensity={0.02}
-        resolutionScale={0.75}
-      />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-64 bg-gradient-to-t from-background via-background/80 to-transparent" />
-
+    <div className="dark relative isolate flex min-h-[100dvh] flex-col overflow-hidden bg-background text-foreground">
+      <AuthBackground />
 
       {/* Centered content */}
       <motion.div
@@ -61,20 +53,16 @@ export function AppHome() {
       >
         {/* Logo mark */}
         <motion.div variants={v ?? item} className="mb-6">
-          <motion.div
-            animate={reduce ? {} : { y: [0, -8, 0] }}
-            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-            className="flex size-20 items-center justify-center rounded-3xl bg-gradient-to-br from-indigo-500 via-violet-500 to-fuchsia-500 shadow-2xl shadow-violet-500/30"
-          >
-            <CloudUpload className="size-10 text-white" />
-          </motion.div>
+          <div className="drop-shadow-[0_10px_24px_rgb(141_120_255/0.35)]">
+            <DrivecordLogo className="size-24" />
+          </div>
         </motion.div>
 
         <motion.h1
           variants={v ?? item}
-          className="font-mono text-3xl font-bold tracking-tight"
+          className="font-display text-4xl font-semibold tracking-[-0.03em]"
         >
-          drivecord
+          Drive<Accent>cord</Accent>
         </motion.h1>
 
         <motion.p
@@ -82,9 +70,7 @@ export function AppHome() {
           className="mt-3 max-w-xs text-balance text-base text-muted-foreground"
         >
           Ton cloud{" "}
-          <span className="bg-gradient-to-r from-indigo-400 to-fuchsia-400 bg-clip-text font-medium text-transparent">
-            illimité
-          </span>
+          <Accent>illimité</Accent>
           , propulsé par Discord.
         </motion.p>
 
@@ -93,7 +79,7 @@ export function AppHome() {
           {highlights.map(({ icon: Icon, label }) => (
             <span
               key={label}
-              className="flex items-center gap-1.5 rounded-full border border-border/60 bg-card/40 px-3 py-1.5 text-xs font-medium text-muted-foreground backdrop-blur-sm"
+              className="cord-glass relative flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-muted-foreground"
             >
               <Icon className="size-3.5 text-primary" />
               {label}
