@@ -39,6 +39,7 @@ import { CordLogo } from "@/components/auth/cord-account";
 import { startCordSignIn } from "@/components/auth/cord-hero";
 import { DiscordIcon, GoogleIcon } from "@/components/auth/provider-icons";
 import { DrivecordLogo } from "@/components/drivecord-logo";
+import { InstallButton } from "@/components/home/install-button";
 import { STATUS_URL } from "@/lib/status-url";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -86,6 +87,7 @@ const menuLinks = [
   { label: "Statut des services", href: STATUS_URL },
   { label: "Drivecord pour Windows", href: "/download/windows" },
   { label: "Drivecord sur iPhone", href: "/install" },
+  { label: "Drivecord sur Android (bêta)", href: "/download/android" },
   { label: "Code source", href: "https://github.com/LeVraiLunatix/drivecord" },
 ];
 
@@ -513,7 +515,8 @@ export function Landing() {
       <div className="relative z-[1] flex flex-1 flex-col">
         <main className="flex flex-1 flex-col">
           {/* ── Hero ── */}
-          <section className="flex flex-col items-center px-[var(--cord-space-gutter)] pb-20 pt-14 text-center sm:pt-24">
+          <section className="flex flex-col items-center px-[var(--cord-space-gutter)] pb-20 pt-4 text-center sm:pt-10">
+            <InstallButton />
             <Headline text="Ton cloud illimité, propulsé par Discord." accent="illimité" className="max-w-[15ch]" />
 
             <motion.p
@@ -527,10 +530,13 @@ export function Landing() {
 
             {/* Au-dessus de la carte : en bas de l'écran, ce petit texte serait noyé dans la lumière. */}
             <p className="mt-3 text-sm text-muted-foreground">
-              Gratuit, open source · aussi sur{" "}
+              Gratuit, open source ·{" "}
+              <span className="inline-block">aussi sur{" "}
               <Link href="/download/windows" className="inline-flex min-h-11 items-center px-0.5 font-medium text-foreground underline-offset-4 hover:underline">Windows</Link>
-              {" "}et{" "}
+              {", "}
               <Link href="/install" className="inline-flex min-h-11 items-center px-0.5 font-medium text-foreground underline-offset-4 hover:underline">iPhone</Link>
+              {" "}et{" "}
+              <a href="/download/android" className="inline-flex min-h-11 items-center px-0.5 font-medium text-foreground underline-offset-4 hover:underline">Android</a></span>
             </p>
 
             <motion.div
