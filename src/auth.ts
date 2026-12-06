@@ -18,6 +18,7 @@ import { rateLimit, getClientIp } from "@/lib/rate-limit";
 import { cordProviders } from "@/lib/auth/cord-provider";
 import { cordSignInGuard, syncCordProfile } from "@/lib/auth/cord";
 import { afterCordSignIn } from "@/lib/cord-sync";
+import { refreshDiscordAvatar } from "@/lib/discord-avatar";
 
 /** Erreurs de connexion par mot de passe dont la cause est montrée à l'utilisateur (`code`). */
 class NoPasswordSignin extends CredentialsSignin {
@@ -124,6 +125,11 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           token.name = u.name;
         }
         token.picRev = PIC_REV;
+      }
+      // A Discord picture changed since sign-in (the old URL 404s): re-read it, at most every 6 h.
+      if (uid) {
+        const fresh = await refreshDiscordAvatar(uid, token.picture);
+        if (fresh && fresh !== token.picture) token.picture = fresh;
       }
       // Legacy tokens minted before step-up existed are treated as full.
       if (token.level === undefined) token.level = "full";
