@@ -90,6 +90,24 @@ export type PreparedUpload = {
   finalize: (uploadedCipherBytes?: number) => Promise<{ fkWrapped: string; encMeta: string; noncePrefix: string }>;
 };
 
+/** Safari iOS' Blob.stream() ignores backpressure and can pull a multi-GB file into RAM (tab crash): read slice by slice, only when asked. */
+function pullStream(file: UploadSource): ReadableStream<Uint8Array> {
+  if (typeof Blob === "undefined" || !(file instanceof Blob)) return file.stream();
+  const STEP = 4 * 1024 * 1024;
+  let pos = 0;
+  return new ReadableStream<Uint8Array>(
+    {
+      async pull(controller) {
+        if (pos >= file.size) return controller.close();
+        const end = Math.min(pos + STEP, file.size);
+        controller.enqueue(new Uint8Array(await file.slice(pos, end).arrayBuffer()));
+        pos = end;
+      },
+    },
+    { highWaterMark: 0 },
+  );
+}
+
 export async function prepareEncryptedUpload(dk: DriveKeyMaterial, file: UploadSource): Promise<PreparedUpload> {
   const fileId = nanoid(21);
   const { fk, noncePrefix } = generateFileKey();
@@ -98,7 +116,7 @@ export async function prepareEncryptedUpload(dk: DriveKeyMaterial, file: UploadS
   cipherCache.set(fileId, { ...p, raw: fk });
   return {
     fileId,
-    stream: file.stream().pipeThrough(createEncryptTransform(p)),
+    stream: pullStream(file).pipeThrough(createEncryptTransform(p)),
     cipherSize: cipherSize(file.size),
     chunkSize: CHUNK_CIPHER,
     discordName: fileId,
