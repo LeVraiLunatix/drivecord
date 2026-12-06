@@ -2,3 +2,5 @@ name = "drivecord-cdn"
 main = "worker.js"
 compatibility_date = "2026-12-01"
 workers_dev = true
+
+routes = [{ pattern = "cdn.drivecord.app", custom_domain = true }]
