@@ -1,0 +1,228 @@
+/* Le mouvement du design « Cordon ». Une seule idée : tout se tire, se tresse ou se noue comme un
+   cordon. Rien ne s'applique sans <html data-cord-look>, sauf l'annonce du test. */
+
+:root {
+  --cord-tire: cubic-bezier(0.62, 0.02, 0.18, 1);
+  --cord-pose: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ───────── Le cordon qui se dessine ───────── */
+
+.cord-cordon {
+  pointer-events: none;
+}
+.cord-cordon > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+/* Ceux qui vont d'un bord à l'autre débordent un peu : le balancement ne découvre jamais le vide. */
+.cord-cordon:is([data-motif="suite"], [data-motif="fibres"]) {
+  overflow-x: clip;
+}
+.cord-cordon:is([data-motif="suite"], [data-motif="fibres"]) > svg {
+  scale: 1.04;
+}
+.cord-cordon-line {
+  fill: none;
+  stroke: #fff;
+  stroke-dasharray: 1 1;
+  animation: cord-cordon-line 1900ms var(--cord-tire) both;
+  animation-delay: calc(var(--i) * 90ms);
+}
+@keyframes cord-cordon-line {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+[data-back] > .cord-cordon-line {
+  animation-name: cord-cordon-line-back;
+}
+@keyframes cord-cordon-line-back {
+  from {
+    stroke-dashoffset: -1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.cord-cordon-tip {
+  offset-rotate: auto;
+  animation: cord-cordon-tip 1900ms var(--cord-tire) both;
+  animation-delay: calc(var(--i) * 90ms);
+}
+.cord-cordon-tip[data-back] {
+  offset-rotate: auto 180deg;
+  animation-direction: reverse;
+  animation-timing-function: cubic-bezier(0.82, 0, 0.38, 0.98);
+}
+@keyframes cord-cordon-tip {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+.cord-cordon-rest {
+  animation: cord-cordon-rest 700ms ease-out 1700ms both;
+}
+@keyframes cord-cordon-rest {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Une fois posé, il se balance à peine, comme un câble suspendu. */
+@media (prefers-reduced-motion: no-preference) {
+  .cord-cordon[data-step="done"] > svg {
+    transform-origin: 80% 0;
+    animation: cord-balance 11s ease-in-out infinite alternate;
+  }
+  @supports (animation-timeline: scroll()) {
+    .cord-cordon[data-drift] {
+      animation: cord-derive linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 100svh;
+    }
+  }
+}
+@keyframes cord-balance {
+  from {
+    transform: none;
+  }
+  to {
+    transform: rotate(0.7deg) translateY(5px);
+  }
+}
+@keyframes cord-derive {
+  to {
+    transform: translateY(110px);
+  }
+}
+
+/* ───────── La tresse : barres de progression, résultats des votes ───────── */
+
+html[data-cord-look] .cord-brin {
+  position: relative;
+  overflow: hidden;
+}
+html[data-cord-look] :is(.cord-brin, [data-slot="progress-indicator"])::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 -48px;
+  background:
+    linear-gradient(rgb(255 255 255 / 0.22), transparent 38%, rgb(0 0 0 / 0.28)),
+    linear-gradient(60deg, transparent 43%, #f3e3cc 43% 57%, transparent 57%) 0 0 / 48px 100% repeat-x,
+    repeating-linear-gradient(45deg, #7d3a12 0 1.4px, #a9531f 1.4px 5.657px) 0 0 / 100% 50% no-repeat,
+    repeating-linear-gradient(-45deg, #7d3a12 0 1.4px, #a9531f 1.4px 5.657px) 0 100% / 100% 50% no-repeat;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-cord-look] :is(.cord-brin, [data-slot="progress-indicator"])::before {
+    animation: cord-brin 1400ms linear infinite;
+  }
+}
+@keyframes cord-brin {
+  to {
+    transform: translateX(48px);
+  }
+}
+html[data-cord-look] [data-slot="progress"] {
+  height: 8px;
+}
+html[data-cord-look] [data-slot="progress-indicator"] {
+  position: relative;
+  overflow: hidden;
+  border-radius: 99px;
+  transition: transform 500ms var(--cord-pose);
+}
+
+/* ───────── Le cadre tressé ───────── */
+
+.cord-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.cord-frame > :nth-child(1) {
+  stroke: #97491a;
+  stroke-width: 10px;
+}
+.cord-frame > :nth-child(2) {
+  stroke: #5e2a0c;
+  stroke-width: 10px;
+  stroke-dasharray: 1.5 4.5;
+}
+.cord-frame > :nth-child(3) {
+  stroke: #f3e3cc;
+  stroke-width: 4px;
+  stroke-dasharray: 16 32;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cord-frame {
+    animation: cord-frame-in 260ms var(--cord-pose) both;
+  }
+  .cord-frame > :nth-child(3) {
+    animation: cord-frame-turn 900ms linear infinite;
+  }
+}
+@keyframes cord-frame-in {
+  from {
+    opacity: 0;
+    transform: scale(1.015);
+  }
+}
+@keyframes cord-frame-turn {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+/* ───────── Changer de mode ─────────
+   La nouvelle palette s'ouvre depuis l'endroit touché (voir switchLook). */
+
+html[data-cord-change]::view-transition-old(root),
+html[data-cord-change]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html[data-cord-change]::view-transition-new(root) {
+  animation: cord-ouvre 850ms var(--cord-tire) both;
+}
+@keyframes cord-ouvre {
+  from {
+    clip-path: circle(0 at var(--cord-x, 50%) var(--cord-y, 50%));
+  }
+  to {
+    clip-path: circle(150vmax at var(--cord-x, 50%) var(--cord-y, 50%));
+  }
+}
+
+/* ───────── Ce qu'on touche ───────── */
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-cord-look] :is(.cord-button, .cord-menu-button) {
+    transition:
+      background-color 180ms ease,
+      color 180ms ease,
+      box-shadow 180ms ease,
+      scale 260ms var(--cord-pose);
+  }
+  html[data-cord-look] :is(.cord-button, .cord-menu-button):active {
+    scale: 0.965;
+    transition-duration: 80ms;
+  }
+  html[data-cord-look] .cord-button svg {
+    transition: translate 260ms var(--cord-pose);
+  }
+  html[data-cord-look] .cord-button:hover svg:last-child:not(:first-child) {
+    translate: 3px 0;
+  }
+}

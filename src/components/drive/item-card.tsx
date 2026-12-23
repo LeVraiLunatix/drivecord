@@ -61,8 +61,8 @@ export const DriveItemCard = React.memo(function DriveItemCard({
   const name = isFolder ? item.name : item.filename;
   const size = isFolder ? null : item.size;
   const mtime = item.updatedAt ?? item.createdAt;
-  const { Icon, colorClass } = isFolder
-    ? { Icon: Folder, colorClass: folderIconClass(item.color) }
+  const { Icon, colorClass, kind } = isFolder
+    ? { Icon: Folder, colorClass: folderIconClass(item.color), kind: undefined }
     : iconFor(item.filename, item.mimeType);
   const tags = !isFolder ? item.tags : [];
   const favorite = !isFolder && item.favorite;
@@ -237,15 +237,16 @@ export const DriveItemCard = React.memo(function DriveItemCard({
               /* ── Fichier : grande vignette, le nom en dessous ── */
               <>
                 <div
+                  data-kind={kind}
                   className={cn(
-                    "relative flex h-[var(--drive-thumb-h)] items-center justify-center overflow-hidden rounded-[var(--cord-radius-card)] bg-[var(--cord-ink-2)] ring-1 ring-inset ring-[var(--cord-line)]",
+                    "drive-thumb relative flex h-[var(--drive-thumb-h)] items-center justify-center overflow-hidden rounded-[var(--cord-radius-card)] bg-[var(--cord-ink-2)] ring-1 ring-inset ring-[var(--cord-line)]",
                     selected && "outline outline-2 outline-offset-4 outline-[var(--cord-light-mid)]",
                   )}
                 >
                   {thumbnailUrl ? (
                     <img src={thumbnailUrl} alt={name} draggable={false} className="h-full w-full object-cover " />
                   ) : (
-                    <div className={cn("flex size-14 items-center justify-center rounded-2xl", colorClass)}>
+                    <div className={cn("drive-thumb-icon flex size-14 items-center justify-center rounded-2xl", colorClass)}>
                       <Icon className="size-7" />
                     </div>
                   )}

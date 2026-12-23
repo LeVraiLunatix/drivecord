@@ -55,20 +55,308 @@ html[data-cord-look] .cord-halo {
   background: conic-gradient(from var(--cord-angle), #97491a 0%, #c98f5a 25%, rgb(201 143 90 / 0.15) 45%, #97491a 60%, rgb(151 73 26 / 0.15) 80%, #97491a 100%);
 }
 
-/* Le cordon de la page d'accueil : son bout passe derrière la carte de connexion, au centre. */
-html[data-cord-look] .landing-cordon {
+/* ───────── La page d'accueil ───────── */
+
+/* L'image commence derrière la carte de connexion, qui cache le bout coupé du cordon : elle est donc
+   calée sur le milieu de la page, et sa hauteur sur la carte, quelle que soit la largeur de l'écran. */
+.landing-cordon {
+  --w: max(1150px, 50vw + 300px);
   position: absolute;
   z-index: 0;
-  inset: 0 0 auto 50%;
-  height: 900px;
-  background: url("/cordon/hero.webp") right -170px top / auto 100% no-repeat;
+  left: calc(50% - 205px);
+  top: calc(690px - var(--w) * 0.6);
+  width: var(--w);
+  aspect-ratio: 1600 / 1444;
 }
-html[data-cord-look] .landing-suite {
-  aspect-ratio: 1600 / 843;
-  margin-block: -3vw;
-}
-@media (max-width: 1279px) {
-  html[data-cord-look] .landing-cordon {
+@media (max-width: 1179px) {
+  .landing-cordon {
     display: none;
   }
+}
+.landing-suite {
+  aspect-ratio: 1600 / 844;
+  margin-block: -2vw;
+}
+.landing-fibres {
+  aspect-ratio: 1600 / 733;
+  margin: -24px calc(50% - 50vw + clamp(10px, 1.4vw, 20px)) 12px;
+}
+
+html[data-cord-look] .cord-kicker {
+  font-family: var(--cord-font-body);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* De grandes nappes de couleur franche, l'une après l'autre. */
+html[data-cord-look] [data-bloc] {
+  position: relative;
+  margin-inline: clamp(10px, 1.4vw, 20px);
+  margin-block: 12px;
+  padding-block: clamp(72px, 8vw, 120px);
+  border-radius: clamp(28px, 3.4vw, 48px);
+  overflow: clip;
+  background: var(--bloc);
+  color: var(--cord-text);
+  --foreground: var(--cord-text);
+  --muted-foreground: var(--cord-dim);
+  --border: var(--cord-line);
+}
+html[data-cord-look="jour"] [data-bloc="ivoire"] {
+  --bloc: #fdfbf8;
+}
+html[data-cord-look="nuit"] [data-bloc="ivoire"] {
+  --bloc: #241b16;
+}
+html[data-cord-look] [data-bloc="encre"] {
+  --bloc: #2a1e17;
+  --cord-text: #fbf3e8;
+  --cord-dim: #d3bfa9;
+  --cord-light-mid: #e29a60;
+  --cord-light-warm: #f0c79d;
+  --cord-light-core: #f3dcc2;
+  --cord-on-light: #1a1512;
+  --bouton-survol: #fff1e0;
+  --cord-line: #ffecd61f;
+  --carte: #3a2a20;
+}
+html[data-cord-look="nuit"] [data-bloc="encre"] {
+  --bloc: #0f0b09;
+  --carte: #241b16;
+}
+html[data-cord-look] [data-bloc="caramel"] {
+  --bloc: #c98f5a;
+  --cord-text: #1f1409;
+  --cord-dim: #38240f;
+  --cord-light-mid: #4d2408;
+  --cord-light-warm: #4d2408;
+  --cord-light-core: #1f1916;
+  --cord-on-light: #fffaf4;
+  --bouton-survol: #3d2412;
+  --cord-line: #1f191626;
+}
+html[data-cord-look] [data-bloc]:is([data-bloc="encre"], [data-bloc="caramel"]) .cord-button[data-primary]:hover {
+  background: var(--bouton-survol);
+}
+html[data-cord-look="nuit"] [data-bloc="caramel"] .cord-button:not([data-primary]) {
+  --cord-glass-tint: #f3dcc2;
+}
+html[data-cord-look="nuit"] [data-bloc="caramel"] .cord-button:not([data-primary]):hover {
+  --cord-glass-tint: #fff1e0;
+}
+
+/* Les cartes : des aplats, sans reflet ni verre. */
+html[data-cord-look] [data-soft].cord-glass {
+  background: var(--carte, var(--cord-ink-2));
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+html[data-cord-look] [data-soft].cord-glass::before {
+  display: none;
+}
+html[data-cord-look="jour"] [data-bloc="ivoire"] {
+  --carte: #f1e6d8;
+}
+html[data-cord-look="nuit"] [data-bloc="ivoire"] {
+  --carte: #33271f;
+}
+/* Le code, sur la nappe caramel. */
+html[data-cord-look] [data-bloc="caramel"] pre {
+  --carte: #1f1916;
+  color: #f7efe5;
+  --color-violet-400: #e29a60;
+  --color-sky-400: #f0c79d;
+  --color-amber-300: #c98f5a;
+}
+
+/* Les vignettes de la démonstration : un petit paysage, une page, des formes de la marque. */
+html[data-cord-look] .mock-jauge {
+  height: 7px;
+}
+html[data-cord-look] [data-vignette] {
+  background: var(--v);
+}
+html[data-cord-look] [data-vignette="0"] {
+  --v: radial-gradient(circle at 72% 34%, #fff1d8 0 9px, transparent 10px), radial-gradient(70% 60% at 22% 108%, #97491a 98%, transparent), radial-gradient(90% 62% at 82% 116%, #c98f5a 98%, transparent), #efdcc3;
+}
+html[data-cord-look] [data-vignette="1"] {
+  --v: linear-gradient(#97491a 0 0) 50% 34% / 30% 3px no-repeat, linear-gradient(#d8c2a8 0 0) 50% 52% / 30% 3px no-repeat, linear-gradient(#d8c2a8 0 0) 50% 68% / 30% 3px no-repeat, linear-gradient(#fffdf9 0 0) 50% 100% / 50% 84% no-repeat, #d9c3a6;
+}
+html[data-cord-look] [data-vignette="2"] {
+  --v: radial-gradient(circle at 34% 50%, #1f1916 0 13px, transparent 14px), radial-gradient(circle at 62% 50%, #f3e3cc 0 13px, transparent 14px), #b4601f;
+}
+html[data-cord-look] [data-vignette="3"] {
+  --v: radial-gradient(circle at 50% 50%, #fdfbf8 0 13px, transparent 14px), radial-gradient(80% 60% at 30% 112%, #5e2a0c 98%, transparent), #1f1916;
+}
+html[data-cord-look] [data-vignette="4"] {
+  --v: linear-gradient(#c98f5a 0 0) 24% 28% / 34% 3px no-repeat, linear-gradient(#f3e3cc 0 0) 30% 46% / 50% 3px no-repeat, linear-gradient(#97491a 0 0) 24% 64% / 28% 3px no-repeat, #2a1e17;
+}
+html[data-cord-look] [data-vignette="5"] {
+  --v: linear-gradient(#97491a 0 0) 24% 100% / 12% 44% no-repeat, linear-gradient(#1f1916 0 0) 46% 100% / 12% 70% no-repeat, linear-gradient(#97491a 0 0) 70% 100% / 12% 56% no-repeat, #c98f5a;
+}
+
+/* ───────── Le drive ───────── */
+
+/* Sans aperçu, la couleur de la vignette dit le type du fichier. */
+html[data-cord-look] .drive-thumb {
+  --tuile: #efe3d3;
+  --trait: #5a4839;
+  background: var(--tuile);
+  --tw-ring-color: transparent;
+}
+html[data-cord-look="nuit"] .drive-thumb {
+  --tuile: #2e241d;
+  --trait: #d3c2ae;
+}
+html[data-cord-look="jour"] .drive-thumb {
+  --tuile: #fdfbf8;
+}
+html[data-cord-look] .drive-thumb[data-kind="image"] {
+  --tuile: #dcb081;
+  --trait: #43200a;
+}
+html[data-cord-look] .drive-thumb[data-kind="video"] {
+  --tuile: #2a1e17;
+  --trait: #f3dcc2;
+}
+html[data-cord-look] .drive-thumb[data-kind="audio"] {
+  --tuile: #97491a;
+  --trait: #fbeadb;
+}
+html[data-cord-look] .drive-thumb[data-kind="code"] {
+  --tuile: #46382d;
+  --trait: #f0c79d;
+}
+html[data-cord-look="jour"] .drive-thumb[data-kind="archive"] {
+  --tuile: #cbb497;
+  --trait: #3a2a20;
+}
+html[data-cord-look="nuit"] .drive-thumb[data-kind="video"] {
+  --tuile: #0f0b09;
+}
+html[data-cord-look] .drive-thumb-icon {
+  background: none;
+  color: var(--trait);
+}
+html[data-cord-look] .drive-thumb-icon svg {
+  width: 40px;
+  height: 40px;
+  stroke-width: 1.6;
+}
+
+/* Un drive vide : le d se noue tout seul. */
+.empty-cordon {
+  width: 200px;
+  height: 200px;
+  margin-block: -20px -8px;
+}
+.empty-cordon + .empty-icon {
+  display: none;
+}
+
+/* L'accueil d'un drive encore vide : les quatre cordons dépassent en bas. */
+.home-cordons {
+  position: fixed;
+  z-index: -1;
+  left: 50%;
+  bottom: 0;
+  width: max(100vw, 900px);
+  aspect-ratio: 1600 / 844;
+  translate: -50% 58%;
+}
+@media (max-height: 799px), (max-width: 767px) {
+  .home-cordons {
+    translate: -50% 74%;
+  }
+}
+
+/* Les notifications. */
+html[data-cord-look] [data-sonner-toast][data-styled="true"] {
+  --vif: var(--cord-light-mid);
+  border: 0;
+  border-radius: 16px;
+  background: var(--cord-ink-2);
+  color: var(--cord-text);
+  box-shadow: 0 0 0 1px var(--cord-line), 0 24px 50px -24px rgb(40 20 6 / 0.7);
+}
+html[data-cord-look] [data-sonner-toast] [data-icon] {
+  color: var(--vif);
+}
+html[data-cord-look="jour"] [data-sonner-toast][data-type="error"] {
+  --vif: #a8352a;
+}
+html[data-cord-look="nuit"] [data-sonner-toast][data-type="error"] {
+  --vif: #ff9384;
+}
+
+html[data-cord-look] .drop-zone {
+  position: fixed;
+  border-color: transparent;
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--cord-ink) 72%, transparent);
+}
+html[data-cord-look] .drop-zone-card {
+  background: var(--cord-ink-2);
+  box-shadow: 0 30px 70px -30px rgb(40 20 6 / 0.7);
+  --tw-ring-shadow: 0 0 #0000;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-cord-look] [data-item-id] {
+    animation: cord-pose-item 460ms var(--cord-pose) backwards;
+  }
+  html[data-cord-look] [data-item-id]:nth-child(2) {
+    animation-delay: 35ms;
+  }
+  html[data-cord-look] [data-item-id]:nth-child(3) {
+    animation-delay: 70ms;
+  }
+  html[data-cord-look] [data-item-id]:nth-child(4) {
+    animation-delay: 105ms;
+  }
+  html[data-cord-look] [data-item-id]:nth-child(5) {
+    animation-delay: 140ms;
+  }
+  html[data-cord-look] [data-item-id]:nth-child(6) {
+    animation-delay: 175ms;
+  }
+  html[data-cord-look] [data-item-id]:nth-child(n + 7) {
+    animation-delay: 210ms;
+  }
+  html[data-cord-look] .drive-thumb,
+  html[data-cord-look] .drive-thumb-icon svg {
+    transition: scale 420ms var(--cord-pose), translate 420ms var(--cord-pose);
+  }
+  html[data-cord-look] [data-item-id]:hover .drive-thumb {
+    translate: 0 -4px;
+  }
+  html[data-cord-look] [data-item-id]:hover .drive-thumb-icon svg {
+    scale: 1.12;
+  }
+  html[data-cord-look] .drop-zone-card {
+    animation: cord-pose-item 420ms var(--cord-pose) both;
+  }
+  html[data-cord-look] .upload-panel {
+    animation: cord-panel-in 480ms var(--cord-pose) both;
+  }
+}
+@keyframes cord-pose-item {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes cord-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+  }
+}
+
+/* Le bandeau d'alerte : la palette jour fonce l'ambre, le texte doit donc s'éclaircir. */
+html[data-cord-look="jour"] .cord-bandeau {
+  color: #fffaf4;
 }

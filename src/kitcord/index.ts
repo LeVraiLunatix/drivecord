@@ -9,4 +9,6 @@ export { TopBar } from "./TopBar";
 export type { TopBarLink, TopBarProps } from "./TopBar";
 export { TopMenu } from "./TopMenu";
 export { AvisPoll, LookChooser, PeauNeuve, usePeauNeuve } from "./PeauNeuve";
+export { Cordon, CordonFrame } from "./Cordon";
+export type { CordonProps } from "./Cordon";
 export { LOOK_SCRIPT } from "./peau-neuve";

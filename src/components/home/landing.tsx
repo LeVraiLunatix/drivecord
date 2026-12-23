@@ -34,7 +34,7 @@ import {
   UserPlus,
   Zap,
 } from "lucide-react";
-import { Accent, Glow, Headline, TopMenu } from "@/kitcord";
+import { Accent, Cordon, Glow, Headline, TopMenu } from "@/kitcord";
 import { CordLogo } from "@/components/auth/cord-account";
 import { startCordSignIn } from "@/components/auth/cord-hero";
 import { DiscordIcon, GoogleIcon } from "@/components/auth/provider-icons";
@@ -356,9 +356,9 @@ function ProductMock() {
         <span className="flex size-7 items-center justify-center rounded-lg bg-sky-500/15 text-sky-400"><CloudUpload className="size-4" /></span>
         <span className="flex flex-col gap-1">
           <span>demo.mp4 · envoi…</span>
-          <span className="h-1 w-28 overflow-hidden rounded-full bg-muted">
+          <span className="mock-jauge h-1 w-28 overflow-hidden rounded-full bg-muted">
             <motion.span
-              className="block h-full rounded-full bg-gradient-to-r from-sky-400 to-violet-500"
+              className="cord-brin block h-full rounded-full bg-gradient-to-r from-sky-400 to-violet-500"
               animate={reduce ? { width: "100%" } : { width: ["0%", "100%", "100%"] }}
               transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut", times: [0, 0.8, 1] }}
             />
@@ -388,7 +388,7 @@ function ProductMock() {
             <div className="mt-6 rounded-xl border border-border bg-card/60 p-2.5">
               <p className="text-[10px] text-muted-foreground">Espace utilisé</p>
               <p className="text-sm font-semibold">2,4 Go · Illimité</p>
-              <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-muted"><div className="h-full w-1/5 rounded-full bg-gradient-to-r from-violet-500 to-fuchsia-500" /></div>
+              <div className="mock-jauge mt-1.5 h-1 overflow-hidden rounded-full bg-muted"><div className="cord-brin h-full w-1/5 rounded-full bg-gradient-to-r from-violet-500 to-fuchsia-500" /></div>
               <p className="mt-1.5 flex items-center gap-1 text-[10px] text-muted-foreground"><Lock className="size-2.5 text-emerald-400" />Chiffré de bout en bout</p>
             </div>
           </aside>
@@ -418,7 +418,7 @@ function ProductMock() {
                   transition={{ delay: 0.7 + i * 0.08, duration: 0.5, ease: EASE }}
                   className="min-w-0 overflow-hidden rounded-2xl border border-border bg-card/60"
                 >
-                  <div className={`flex h-16 items-end bg-gradient-to-br ${f.c} p-1.5`}><span className="rounded bg-background/70 px-1 font-mono text-[9px] text-muted-foreground">{f.e}</span></div>
+                  <div data-vignette={i} className={`flex h-16 items-end bg-gradient-to-br ${f.c} p-1.5`}><span className="rounded bg-background/70 px-1 font-mono text-[9px] text-muted-foreground">{f.e}</span></div>
                   <div className="p-1.5"><p className="truncate text-[11px] font-medium">{f.n}</p><p className="text-[10px] text-muted-foreground">{f.m}</p></div>
                 </motion.div>
               ))}
@@ -453,7 +453,7 @@ function Marquee() {
 function SectionHeading({ kicker, title, sub }: { kicker: string; title: string; sub?: string }) {
   return (
     <motion.div variants={reveal} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-60px" }} className="mx-auto mb-12 max-w-2xl text-center">
-      <p className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-[var(--cord-light-mid)]">{kicker}</p>
+      <p className="cord-kicker mb-4 font-mono text-xs uppercase tracking-[0.2em] text-[var(--cord-light-mid)]">{kicker}</p>
       <h2 className="font-display text-[clamp(2rem,5vw,3.25rem)] font-semibold leading-[1] tracking-[-0.04em] text-balance">{title}</h2>
       {sub && <p className="cord-lede mt-4">{sub}</p>}
     </motion.div>
@@ -474,7 +474,7 @@ export function Landing() {
   return (
     <div className="dark relative flex min-h-[100dvh] flex-col bg-background text-foreground [color-scheme:dark]">
       <Glow />
-      <div aria-hidden className="cord-tresse landing-cordon" />
+      <Cordon motif="boucle" className="landing-cordon" drift />
 
       {/* ── Barre du haut ── */}
       <header className="cord-topbar">
@@ -516,7 +516,7 @@ export function Landing() {
       <div className="relative z-[1] flex flex-1 flex-col">
         <main className="flex flex-1 flex-col">
           {/* ── Hero ── */}
-          <section className="flex flex-col items-center px-[var(--cord-space-gutter)] pb-20 pt-4 text-center sm:pt-10">
+          <section className="relative flex flex-col items-center px-[var(--cord-space-gutter)] pb-20 pt-4 text-center sm:pt-10">
             <InstallButton />
             <Headline text="Ton cloud illimité, propulsé par Discord." accent="illimité" className="max-w-[15ch]" />
 
@@ -580,7 +580,7 @@ export function Landing() {
           </section>
 
           {/* ── Features ── */}
-          <section className="px-5 py-16 sm:px-6">
+          <section data-bloc="ivoire" className="px-5 py-16 sm:px-6">
             <div className="mx-auto max-w-6xl">
               <SectionHeading kicker="Fonctionnalités" title="Tout ce dont tu as besoin" sub="Un vrai drive, avec la confidentialité en plus." />
               <motion.div variants={v ?? container} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-60px" }} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -627,9 +627,10 @@ export function Landing() {
           </section>
 
           {/* ── Trust ── */}
-          <section className="px-5 py-16 sm:px-6">
+          <section data-bloc="encre" className="px-5 py-16 sm:px-6">
             <div className="mx-auto max-w-4xl">
               <SectionHeading kicker="Confidentialité" title="Qui voit quoi ?" />
+              <Cordon motif="fibres" className="landing-fibres" />
               <motion.div variants={v ?? container} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-60px" }} className="grid gap-4 sm:grid-cols-3">
                 {trust.map((t) => (
                   <motion.div key={t.who} variants={v ?? item} data-soft className="cord-glass relative rounded-[var(--cord-radius-card)] p-6 transition-transform duration-300">
@@ -647,10 +648,10 @@ export function Landing() {
           </section>
 
           {/* ── Developers ── */}
-          <section className="px-5 py-20 sm:px-6">
+          <section data-bloc="caramel" className="px-5 py-20 sm:px-6">
             <div className="mx-auto grid max-w-5xl items-center gap-8 md:grid-cols-2">
               <motion.div variants={reveal} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-60px" }}>
-                <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-[var(--cord-light-mid)]">Développeurs</p>
+                <p className="cord-kicker mb-3 font-mono text-xs uppercase tracking-[0.2em] text-[var(--cord-light-mid)]">Développeurs</p>
                 <h2 className="mb-3 font-display text-[clamp(1.75rem,4vw,2.5rem)] font-semibold leading-[1.02] tracking-[-0.035em]">Intègre Drivecord dans ton site</h2>
                 <p className="mb-6 text-[15px] text-muted-foreground">
                   Un bouton d&apos;upload et une visionneuse chiffrés de bout en bout en quelques lignes. Ton site ne voit jamais ni les clés, ni les noms.
@@ -664,7 +665,7 @@ export function Landing() {
                   </a>
                 </div>
               </motion.div>
-              <motion.pre variants={reveal} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-60px" }} className="cord-glass relative overflow-x-auto rounded-[var(--cord-radius-card)] p-5 font-mono text-xs leading-relaxed"><code>
+              <motion.pre variants={reveal} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-60px" }} data-soft className="cord-glass relative overflow-x-auto rounded-[var(--cord-radius-card)] p-5 font-mono text-xs leading-relaxed"><code>
                 <span className="text-violet-400">const</span> dc = <span className="text-sky-400">Drivecord</span>.<span className="text-amber-300">init</span>({"{"} clientId, redirectUri {"}"});{"\n"}
                 <span className="text-violet-400">await</span> dc.<span className="text-amber-300">signIn</span>();{"\n\n"}
                 dc.<span className="text-amber-300">mountUploader</span>(el, {"{"}{"\n"}
@@ -692,7 +693,7 @@ export function Landing() {
             </div>
           </section>
 
-          <div aria-hidden className="cord-tresse landing-suite" />
+          <Cordon motif="suite" className="landing-suite" />
 
           {/* ── CTA ── */}
           <section className="px-5 pb-24 pt-4 sm:px-6">

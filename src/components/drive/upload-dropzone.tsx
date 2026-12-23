@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { UploadCloud } from "lucide-react";
+import { CordonFrame } from "@/kitcord";
 import { cn } from "@/lib/utils";
 import { entriesFromDataTransfer, type UploadEntry } from "@/lib/upload-folder";
 
@@ -71,8 +72,9 @@ export function UploadDropzone({ onEntries, children, className }: Props) {
     >
       {children}
       {isOver && (
-        <div className="pointer-events-none absolute inset-2 z-30 flex items-center justify-center rounded-3xl border-2 border-dashed border-primary/70 bg-primary/10 backdrop-blur-sm">
-          <div className="flex flex-col items-center gap-3 rounded-3xl bg-background/90 px-10 py-8 shadow-2xl ring-1 ring-primary/20">
+        <div className="drop-zone pointer-events-none absolute inset-2 z-30 flex items-center justify-center rounded-3xl border-2 border-dashed border-primary/70 bg-primary/10 backdrop-blur-sm">
+          <CordonFrame radius={22} />
+          <div className="drop-zone-card flex flex-col items-center gap-3 rounded-3xl bg-background/90 px-10 py-8 shadow-2xl ring-1 ring-primary/20">
             <span className="flex size-12 items-center justify-center rounded-xl bg-primary text-primary-foreground">
               <UploadCloud className="size-6" />
             </span>

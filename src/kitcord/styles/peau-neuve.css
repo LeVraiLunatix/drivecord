@@ -28,6 +28,46 @@
     translate: 0 16px;
   }
 }
+/* Le petit cordon qui se noue. */
+.cord-pn-knot {
+  float: right;
+  width: 62px;
+  height: 85px;
+  margin: -4px 0 4px 14px;
+}
+.cord-pn-knot path {
+  fill: none;
+  stroke: #b4601f;
+  stroke-width: 9.4;
+}
+.cord-pn-knot g > :nth-child(2) {
+  stroke: #7d3a12;
+  stroke-dasharray: 0.7 1.9;
+}
+.cord-pn-knot g > :nth-child(3) {
+  stroke: #f3e3cc;
+  stroke-width: 2.2;
+  stroke-dasharray: 3 7;
+}
+.cord-pn-knot mask path {
+  stroke: #fff;
+  stroke-width: 11;
+  stroke-dasharray: 1 1;
+  animation: cord-pn-draw 1500ms cubic-bezier(0.62, 0.02, 0.18, 1) 450ms both;
+}
+.cord-pn-knot rect {
+  fill: #f3e3cc;
+  animation: cord-pn-cap 420ms cubic-bezier(0.2, 0.8, 0.2, 1) 1750ms both;
+}
+html[data-cord-look="jour"] .cord-pn-knot rect {
+  fill: #1f1916;
+}
+@keyframes cord-pn-cap {
+  from {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+}
 .cord-pn-invite h2,
 .cord-pn-dialog h2 {
   margin: 0;
@@ -66,6 +106,12 @@
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
+  transition:
+    background-color 180ms ease,
+    scale 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+:is(.cord-pn-primary, .cord-pn-quiet, .cord-pn-pill):active {
+  scale: 0.96;
 }
 .cord-pn-primary {
   background: var(--cord-light-core);
@@ -100,9 +146,41 @@
   background: var(--cord-ink-2);
   box-shadow: 0 0 0 1px var(--cord-line-strong), 0 40px 120px -20px rgb(0 0 0 / 0.6);
   overscroll-behavior: contain;
+  opacity: 0;
+  translate: 0 18px;
+  scale: 0.975;
+  transition:
+    opacity 220ms ease,
+    translate 420ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    scale 420ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    overlay 420ms allow-discrete,
+    display 420ms allow-discrete;
+}
+.cord-pn-dialog[open] {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
 }
 .cord-pn-dialog::backdrop {
   background: rgb(10 7 5 / 0.55);
+  opacity: 0;
+  transition:
+    opacity 300ms ease,
+    overlay 300ms allow-discrete,
+    display 300ms allow-discrete;
+}
+.cord-pn-dialog[open]::backdrop {
+  opacity: 1;
+}
+@starting-style {
+  .cord-pn-dialog[open] {
+    opacity: 0;
+    translate: 0 18px;
+    scale: 0.975;
+  }
+  .cord-pn-dialog[open]::backdrop {
+    opacity: 0;
+  }
 }
 .cord-pn-dialog > div {
   display: flex;
@@ -193,11 +271,11 @@
   position: absolute;
   background: var(--pn-panel);
 }
-.cord-pn-preview i:nth-child(1) {
+.cord-pn-preview i:nth-of-type(1) {
   inset: 12% 10% 12% 34%;
   border-radius: 8px;
 }
-.cord-pn-preview i:nth-child(2) {
+.cord-pn-preview i:nth-of-type(2) {
   left: 10%;
   top: 14%;
   width: 15%;
@@ -205,13 +283,37 @@
   border-radius: 50%;
   background: var(--pn-main);
 }
-.cord-pn-preview i:nth-child(3) {
+.cord-pn-preview i:nth-of-type(3) {
   left: 43%;
   bottom: 24%;
   width: 30%;
   height: 12%;
   border-radius: 99px;
   background: var(--pn-main);
+}
+.cord-pn-preview svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #b4601f;
+  stroke-width: 7;
+}
+.cord-pn-preview path {
+  stroke-dasharray: 1 1;
+}
+.cord-pn-mode:hover .cord-pn-preview path,
+.cord-pn-mode input:checked + .cord-pn-preview path {
+  animation: cord-pn-draw 1100ms cubic-bezier(0.62, 0.02, 0.18, 1) both;
+}
+.cord-pn-preview {
+  transition:
+    box-shadow 200ms ease,
+    translate 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.cord-pn-mode:hover .cord-pn-preview {
+  translate: 0 -3px;
 }
 .cord-pn-mode input:checked + .cord-pn-preview {
   box-shadow: 0 0 0 2px var(--cord-ink-2), 0 0 0 4px var(--cord-light-mid);
@@ -269,8 +371,43 @@
   position: absolute;
   z-index: -1;
   inset: 0 auto 0 0;
+  width: var(--share);
   background: color-mix(in srgb, var(--cord-light-mid) 26%, transparent);
-  transition: width 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition: width 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@starting-style {
+  .cord-pn-bar {
+    width: 0;
+  }
+}
+.cord-pn-check {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin: 0 8px -2px 0;
+  fill: none;
+  stroke: var(--cord-light-mid);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 1;
+  animation: cord-pn-draw 380ms cubic-bezier(0.62, 0.02, 0.18, 1) both;
+}
+@keyframes cord-pn-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.cord-pn-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 .cord-pn-share {
   font-variant-numeric: tabular-nums;
@@ -290,10 +427,16 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cord-pn-invite {
-    animation: none;
+  .cord-pn-invite,
+  .cord-pn-check,
+  .cord-pn-knot *,
+  .cord-pn-mode .cord-pn-preview path {
+    animation: none !important;
   }
-  .cord-pn-bar {
+  .cord-pn-bar,
+  .cord-pn-dialog,
+  .cord-pn-dialog::backdrop,
+  .cord-pn-preview {
     transition: none;
   }
 }

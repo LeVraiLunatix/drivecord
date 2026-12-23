@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { Cordon } from "@/kitcord";
 import { Folder, type LucideIcon, UploadCloud } from "lucide-react";
 
 type Props = {
@@ -16,7 +17,8 @@ type Props = {
 export function EmptyState({ title, description, icon: Icon = UploadCloud, action, hint }: Props) {
   return (
     <div className="cord-glass relative flex flex-col items-center justify-center gap-5 rounded-[var(--cord-radius-panel)] px-6 py-24 text-center">
-      <div className="flex size-12 items-center justify-center rounded-xl bg-muted text-muted-foreground">
+      <Cordon motif="lettre" className="empty-cordon" />
+      <div className="empty-icon flex size-12 items-center justify-center rounded-xl bg-muted text-muted-foreground">
         <Icon className="size-6" />
       </div>
       <div className="space-y-1.5">

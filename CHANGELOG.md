@@ -12,6 +12,8 @@
 🧵 **Un nouveau design à essayer sur le site, si tu en as envie.**
 - **Rien ne change sans ton accord** : le design actuel reste celui de tout le monde. Une annonce te propose d'essayer, et tu peux revenir en arrière à tout moment.
 - **Trois modes au choix** dans Réglages › Apparence : Classique, Cordon jour (sable et cuivre) et Cordon nuit.
+- **Le cordon se tresse sous tes yeux** : il se dessine à l'arrivée sur la page, borde l'écran quand tu déposes un fichier et avance avec tes envois. Tout s'arrête si ton appareil demande moins d'animations.
+- **Des vignettes par type de fichier** : on repère une vidéo, un son ou une image à sa couleur.
 - **Vote** jusqu'au 31 janvier sur drivecord.app/peau-neuve : on décide ensemble si le nouveau design reste à partir du 1er février.
 - Les apps iPhone, Android et Windows ne changent pas pendant le test.
 

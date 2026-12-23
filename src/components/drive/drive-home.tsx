@@ -3,7 +3,7 @@
 import * as React from "react";
 import { FolderPlus, Search, Smartphone, Upload } from "lucide-react";
 import { useSession } from "next-auth/react";
-import { Accent } from "@/kitcord";
+import { Accent, Cordon } from "@/kitcord";
 import type { DriveItem } from "@/lib/storage";
 import { DriveItemCard, type ItemAction } from "./item-card";
 
@@ -83,6 +83,7 @@ export function DriveHome({ recents, onUpload, onNewFolder, onBackup, backupLabe
           </div>
         </section>
       )}
+      {recents?.length === 0 && <Cordon motif="suite" className="home-cordons" />}
     </div>
   );
 }
