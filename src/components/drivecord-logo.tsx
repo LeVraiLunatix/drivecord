@@ -6,5 +6,5 @@ import { cn } from "@/lib/utils";
  */
 export function DrivecordLogo({ className }: { className?: string }) {
   // eslint-disable-next-line @next/next/no-img-element -- petit fichier statique, aussi servi par le build du bureau
-  return <img src="/drivecord-192.png" alt="" aria-hidden className={cn("size-14 rounded-[22.3%]", className)} />;
+  return <img src="/drivecord-192.png" alt="" aria-hidden data-cord-logo="drivecord" className={cn("size-14 rounded-[22.3%]", className)} />;
 }

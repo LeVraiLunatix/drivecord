@@ -1,0 +1,74 @@
+/* Le design « Cordon » (en test) : ce qui est propre à Drivecord. La palette et le kit sont dans
+   src/kitcord/styles/cordon.css. Rien ne s'applique sans <html data-cord-look>. */
+
+html[data-cord-look] {
+  --cord-brand-1: #97491a;
+  --cord-brand-2: #b4601f;
+  --cord-brand-mid: #a5531e;
+  --cord-brand-text: var(--cord-light-mid);
+  --docs-link: var(--cord-light-mid);
+  --sidebar: var(--cord-ink);
+  --sidebar-foreground: var(--cord-text);
+}
+html[data-cord-look] .dark,
+html[data-cord-look].dark {
+  --primary-foreground: var(--cord-on-light);
+  --docs-link: var(--cord-light-mid);
+}
+html[data-cord-look="jour"] .dark,
+html[data-cord-look="jour"].dark {
+  color-scheme: light;
+  --destructive: #a8352a;
+  --secondary: color-mix(in srgb, var(--cord-sable) 45%, var(--cord-ink-2));
+  --muted: color-mix(in srgb, var(--cord-sable) 40%, var(--cord-ink-2));
+  --accent: color-mix(in srgb, var(--cord-sable) 62%, var(--cord-ink-2));
+}
+
+/* Le fond du drive : la couleur du design, à la place du fond personnalisé. */
+html[data-cord-look] .drive-bg {
+  background: var(--cord-ink) !important;
+}
+html[data-cord-look] .drive-bg > *,
+html[data-cord-look] .drive-bg ~ * {
+  display: none;
+}
+
+html[data-cord-look="jour"] .dark [data-slot="card"],
+html[data-cord-look="jour"].dark [data-slot="card"],
+html[data-cord-look="jour"] .dark .kit-panel,
+html[data-cord-look="jour"].dark .kit-panel {
+  background: var(--cord-ink-2);
+  box-shadow: 0 18px 40px -32px rgb(74 40 16 / 0.5);
+  --tw-ring-color: rgb(31 25 22 / 0.06);
+}
+html[data-cord-look="jour"] body.drive-ui [data-slot="dialog-content"],
+html[data-cord-look="jour"] body.drive-ui [data-slot="alert-dialog-content"] {
+  background: var(--cord-ink-2);
+  box-shadow: 0 30px 80px -20px rgb(74 40 16 / 0.45);
+}
+html[data-cord-look="jour"] body.drive-ui [data-slot="dialog-overlay"],
+html[data-cord-look="jour"] body.drive-ui [data-slot="alert-dialog-overlay"] {
+  background: rgb(31 25 22 / 0.42);
+}
+
+html[data-cord-look] .cord-halo {
+  background: conic-gradient(from var(--cord-angle), #97491a 0%, #c98f5a 25%, rgb(201 143 90 / 0.15) 45%, #97491a 60%, rgb(151 73 26 / 0.15) 80%, #97491a 100%);
+}
+
+/* Le cordon de la page d'accueil : son bout passe derrière la carte de connexion, au centre. */
+html[data-cord-look] .landing-cordon {
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 auto 50%;
+  height: 900px;
+  background: url("/cordon/hero.webp") right -170px top / auto 100% no-repeat;
+}
+html[data-cord-look] .landing-suite {
+  aspect-ratio: 1600 / 843;
+  margin-block: -3vw;
+}
+@media (max-width: 1279px) {
+  html[data-cord-look] .landing-cordon {
+    display: none;
+  }
+}

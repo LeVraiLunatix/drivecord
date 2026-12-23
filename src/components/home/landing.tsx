@@ -262,10 +262,10 @@ function Counter({ to, suffix = "" }: { to: number; suffix?: string }) {
   const ref = React.useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-40px" });
   const reduce = useReducedMotion();
-  const [v, setV] = React.useState(reduce ? to : 0);
+  const [v, setV] = React.useState(0);
   React.useEffect(() => {
-    if (!inView || reduce) return;
-    const c = animate(0, to, { duration: 1.6, ease: EASE, onUpdate: (x) => setV(Math.round(x)) });
+    if (!inView) return;
+    const c = animate(0, to, { duration: reduce ? 0 : 1.6, ease: EASE, onUpdate: (x) => setV(Math.round(x)) });
     return () => c.stop();
   }, [inView, to, reduce]);
   return <span ref={ref}>{v}{suffix}</span>;
@@ -474,6 +474,7 @@ export function Landing() {
   return (
     <div className="dark relative flex min-h-[100dvh] flex-col bg-background text-foreground [color-scheme:dark]">
       <Glow />
+      <div aria-hidden className="cord-tresse landing-cordon" />
 
       {/* ── Barre du haut ── */}
       <header className="cord-topbar">
@@ -690,6 +691,8 @@ export function Landing() {
               </div>
             </div>
           </section>
+
+          <div aria-hidden className="cord-tresse landing-suite" />
 
           {/* ── CTA ── */}
           <section className="px-5 pb-24 pt-4 sm:px-6">

@@ -183,7 +183,7 @@ export default function RegisterPage() {
               initial={reduce ? undefined : { scale: 0.6, opacity: 0 }}
               animate={reduce ? undefined : { scale: 1, opacity: 1 }}
               transition={{ type: "spring", stiffness: 260, damping: 18, delay: 0.1 }}
-              className="drop-shadow-[0_10px_24px_rgb(141_120_255/0.35)]"
+              className="drop-shadow-[0_10px_24px_rgb(from_var(--cord-light-mid)_r_g_b_/_0.35)]"
             >
               <DrivecordLogo />
             </motion.div>

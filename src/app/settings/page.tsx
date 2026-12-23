@@ -355,7 +355,7 @@ export default function SettingsPage() {
                   <motion.span
                     layoutId="settings-active"
                     transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                    className="absolute inset-0 rounded-2xl border border-violet-400/30 bg-gradient-to-r from-indigo-500/15 via-violet-500/10 to-fuchsia-500/15 shadow-[0_0_30px_-12px_rgba(168,85,247,0.7)]"
+                    className="absolute inset-0 rounded-2xl border border-violet-400/30 bg-gradient-to-r from-indigo-500/15 via-violet-500/10 to-fuchsia-500/15 shadow-[0_0_30px_-12px_rgb(from_var(--color-purple-500)_r_g_b_/_0.7)]"
                   />
                 )}
                 <span

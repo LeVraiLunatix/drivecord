@@ -29,7 +29,7 @@ function paletteFromHue(h1: number, h2: number): Palette {
 export function BackgroundLayer({ a, image }: { a: Appearance; image: string | null }) {
   const showImage = a.bgKind === "image" && image;
   return (
-    <div className="absolute inset-0 overflow-hidden" style={{ background: showImage ? "#000" : backgroundCss(a) }}>
+    <div className="drive-bg absolute inset-0 overflow-hidden" style={{ background: showImage ? "#000" : backgroundCss(a) }}>
       {showImage && (
         <>
           {/* eslint-disable-next-line @next/next/no-img-element */}

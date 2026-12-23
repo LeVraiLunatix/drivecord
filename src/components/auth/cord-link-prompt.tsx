@@ -66,7 +66,7 @@ export function CordLinkPrompt() {
           transition={{ duration: reduce ? 0 : 0.35, ease: [0.16, 1, 0.3, 1] }}
           className="mb-3 overflow-hidden"
         >
-          <div className="relative overflow-hidden rounded-xl border border-[#8F4DEE]/30 bg-gradient-to-r from-[#6E58F0]/12 via-card/80 to-[#B842EC]/12 p-3 backdrop-blur-xl sm:p-4">
+          <div className="relative overflow-hidden rounded-xl border border-[var(--cord-brand-mid,#8F4DEE)]/30 bg-gradient-to-r from-[var(--cord-brand-1,#6E58F0)]/12 via-card/80 to-[var(--cord-brand-2,#B842EC)]/12 p-3 backdrop-blur-xl sm:p-4">
             <div className="flex items-center gap-3 pr-7">
               <CordLogo className="size-9 shrink-0 rounded-lg ring-1 ring-white/20" />
               <div className="min-w-0 flex-1">
@@ -81,7 +81,7 @@ export function CordLinkPrompt() {
                   if (userId) markDone(userId, "linking");
                   linkCordAccount();
                 }}
-                className="hidden shrink-0 rounded-lg bg-gradient-to-r from-[#6E58F0] to-[#B842EC] px-3 py-2 text-xs font-semibold text-white shadow-md shadow-[#8F4DEE]/25 transition hover:opacity-95 sm:block"
+                className="hidden shrink-0 rounded-lg bg-gradient-to-r from-[var(--cord-brand-1,#6E58F0)] to-[var(--cord-brand-2,#B842EC)] px-3 py-2 text-xs font-semibold text-white shadow-md shadow-[var(--cord-brand-mid,#8F4DEE)]/25 transition hover:opacity-95 sm:block"
               >
                 Associer
               </button>
@@ -92,7 +92,7 @@ export function CordLinkPrompt() {
                 if (userId) markDone(userId, "linking");
                 linkCordAccount();
               }}
-              className="mt-3 w-full rounded-lg bg-gradient-to-r from-[#6E58F0] to-[#B842EC] px-3 py-2 text-xs font-semibold text-white shadow-md shadow-[#8F4DEE]/25 sm:hidden"
+              className="mt-3 w-full rounded-lg bg-gradient-to-r from-[var(--cord-brand-1,#6E58F0)] to-[var(--cord-brand-2,#B842EC)] px-3 py-2 text-xs font-semibold text-white shadow-md shadow-[var(--cord-brand-mid,#8F4DEE)]/25 sm:hidden"
             >
               Associer mon Compte Cord
             </button>

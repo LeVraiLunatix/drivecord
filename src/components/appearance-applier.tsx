@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { usePeauNeuve } from "@/kitcord";
 import { RADII, useAppearance } from "@/lib/appearance";
 
 /** Variables posées sur <html> (toutes retirées quand le réglage revient à l'origine). */
@@ -17,13 +18,16 @@ const VARS = [
  */
 export function AppearanceApplier() {
   const a = useAppearance((s) => s.appearance);
+  // Le design « Cordon » (en test) vient avec sa palette : la couleur d'accent choisie attend le retour au classique.
+  const { look } = usePeauNeuve();
+  const ownPalette = look === "jour" || look === "nuit";
 
   React.useEffect(() => {
     const root = document.documentElement;
     const set = (k: string, v: string) => root.style.setProperty(k, v);
     VARS.forEach((v) => root.style.removeProperty(v));
 
-    if (a.hue != null) {
+    if (a.hue != null && !ownPalette) {
       const h = a.hue;
       set("--cord-light-core", `oklch(0.95 0.035 ${h})`);
       set("--cord-light-mid", `oklch(0.68 0.17 ${h})`);
@@ -58,7 +62,7 @@ export function AppearanceApplier() {
       delete root.dataset.thumbs;
       delete root.dataset.glass;
     };
-  }, [a]);
+  }, [a, ownPalette]);
 
   return null;
 }

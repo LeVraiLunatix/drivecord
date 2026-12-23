@@ -23,7 +23,10 @@ import { CloseConfirm } from "@/components/close-confirm";
 import { DesktopLinkGuard } from "@/components/desktop-link-guard";
 import { UpdateBanner } from "@/components/update-banner";
 import { StatusBanner } from "@/components/status-banner";
+import { PeauNeuveGate } from "@/components/peau-neuve-gate";
+import { LOOK_SCRIPT } from "@/kitcord/peau-neuve";
 import "./globals.css";
+import "./cordon.css";
 
 // Polices : celles de KitCord (@fontsource, importées par globals.css). Elles sont
 // embarquées dans le build, donc l'export statique du bureau marche hors ligne.
@@ -178,6 +181,8 @@ export default function RootLayout({
       className="h-full antialiased"
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
+        {/* Le design choisi par le visiteur (test « Peau neuve »), posé avant le premier affichage. */}
+        <script dangerouslySetInnerHTML={{ __html: LOOK_SCRIPT }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -223,6 +228,8 @@ export default function RootLayout({
               <DesktopDriveKeysBridge />
 
               <AnnouncementPopup />
+
+              <PeauNeuveGate />
 
               <GlobalAudioPlayer />
 

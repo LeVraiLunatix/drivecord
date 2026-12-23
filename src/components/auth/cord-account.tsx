@@ -49,7 +49,7 @@ export function useCordEnabled(): boolean | undefined {
 /** Cord suite logo (copied from compte.cordsuite.app into /public). */
 export function CordLogo({ className }: { className?: string }) {
   // eslint-disable-next-line @next/next/no-img-element -- static 180px asset, also used by the static desktop build
-  return <img src="/cord-icon.png" alt="" aria-hidden className={cn("size-5 rounded-[6px]", className)} />;
+  return <img src="/cord-icon.png" alt="" aria-hidden data-cord-logo="cord" className={cn("size-5 rounded-[6px]", className)} />;
 }
 
 /**
@@ -195,7 +195,7 @@ export function CordAccountCard({
             </p>
             <Button
               onClick={link}
-              className="gap-2 border-0 bg-gradient-to-r from-[#6E58F0] to-[#B842EC] text-white hover:opacity-95"
+              className="gap-2 border-0 bg-gradient-to-r from-[var(--cord-brand-1,#6E58F0)] to-[var(--cord-brand-2,#B842EC)] text-white hover:opacity-95"
             >
               <CordLogo className="size-4 rounded-[4px] ring-1 ring-white/30" />
               Associer mon compte Cord
@@ -226,9 +226,9 @@ export function CordAccountCard({
                 href={cordPortalUrl(PORTAL, "overview") ?? undefined}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center gap-3 rounded-xl border border-[#8F4DEE]/30 bg-gradient-to-r from-[#6E58F0]/10 to-[#B842EC]/10 px-3 py-3 transition hover:border-[#8F4DEE]/55"
+                className="group flex items-center gap-3 rounded-xl border border-[var(--cord-brand-mid,#8F4DEE)]/30 bg-gradient-to-r from-[var(--cord-brand-1,#6E58F0)]/10 to-[var(--cord-brand-2,#B842EC)]/10 px-3 py-3 transition hover:border-[var(--cord-brand-mid,#8F4DEE)]/55"
               >
-                <LayoutGrid className="size-4 shrink-0 text-[#A58BF7]" />
+                <LayoutGrid className="size-4 shrink-0 text-[var(--cord-brand-text,#A58BF7)]" />
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-medium">Voir ma suite</p>
                   <p className="truncate text-xs text-muted-foreground">

@@ -8,3 +8,5 @@ export type { SearchItem, SearchProps } from "./Search";
 export { TopBar } from "./TopBar";
 export type { TopBarLink, TopBarProps } from "./TopBar";
 export { TopMenu } from "./TopMenu";
+export { AvisPoll, LookChooser, PeauNeuve, usePeauNeuve } from "./PeauNeuve";
+export { LOOK_SCRIPT } from "./peau-neuve";

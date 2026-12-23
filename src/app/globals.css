@@ -700,6 +700,17 @@ html.is-desktop .drive-topbar-row { padding-right: 5.25rem; }
   .dc-infinity { animation: none !important; }
 }
 
+/* Pages servies toutes prêtes (docs, conditions, installation…) : le HTML part avec l'état de départ
+   de l'animation d'entrée. En mouvement réduit l'animation n'a jamais lieu, donc sans ceci la page
+   reste invisible. Le sélecteur ne vise que ce HTML d'origine : dès qu'un style est changé par le
+   script, le navigateur le réécrit avec des espaces. */
+@media (prefers-reduced-motion: reduce) {
+  [style^="opacity:0;transform:"] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
 /* ───────── KitCord sur les pages de l'app ─────────
    Les cartes (réglages, partages, admin…) prennent le verre léger du kit en thème sombre ;
    le thème clair garde ses cartes. La barre des pages autonomes reste lisible en clair. */

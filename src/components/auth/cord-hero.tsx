@@ -76,10 +76,10 @@ export function CordHero({
       {/* Soft suite-coloured glow behind the card. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -inset-6 -z-10 rounded-[2rem] bg-gradient-to-br from-[#6E58F0]/30 via-[#8F4DEE]/20 to-[#B842EC]/30 blur-2xl"
+        className="pointer-events-none absolute -inset-6 -z-10 rounded-[2rem] bg-gradient-to-br from-[var(--cord-brand-1,#6E58F0)]/30 via-[var(--cord-brand-mid,#8F4DEE)]/20 to-[var(--cord-brand-2,#B842EC)]/30 blur-2xl"
       />
       {/* 1px turning halo = the card border. */}
-      <div className="relative overflow-hidden rounded-2xl p-px shadow-xl shadow-[#8F4DEE]/15">
+      <div className="relative overflow-hidden rounded-2xl p-px shadow-xl shadow-[var(--cord-brand-mid,#8F4DEE)]/15">
         <div aria-hidden className="cord-halo absolute -inset-[60%] opacity-80" />
         <div className="relative space-y-5 rounded-[15px] bg-card/90 p-5 backdrop-blur-xl">
           <div className="flex items-center gap-3">
@@ -89,7 +89,7 @@ export function CordHero({
               transition={{ type: "spring", stiffness: 240, damping: 16, delay: 0.15 }}
               className="relative shrink-0"
             >
-              <div aria-hidden className="absolute inset-0 rounded-xl bg-[#8F4DEE]/50 blur-md" />
+              <div aria-hidden className="absolute inset-0 rounded-xl bg-[var(--cord-brand-mid,#8F4DEE)]/50 blur-md" />
               <CordLogo className="relative size-11 rounded-xl ring-1 ring-white/20" />
             </motion.div>
             <div className="min-w-0">
@@ -109,7 +109,7 @@ export function CordHero({
               type="button"
               onClick={() => start(primary.create)}
               disabled={busy !== null}
-              className="group relative flex h-12 w-full items-center justify-center gap-2.5 overflow-hidden rounded-xl bg-gradient-to-r from-[#6E58F0] to-[#B842EC] px-3 text-sm font-semibold text-white shadow-lg shadow-[#8F4DEE]/30 outline-none transition hover:shadow-[#8F4DEE]/50 focus-visible:ring-3 focus-visible:ring-[#B842EC]/50 disabled:opacity-80"
+              className="group relative flex h-12 w-full items-center justify-center gap-2.5 overflow-hidden rounded-xl bg-gradient-to-r from-[var(--cord-brand-1,#6E58F0)] to-[var(--cord-brand-2,#B842EC)] px-3 text-sm font-semibold text-white shadow-lg shadow-[var(--cord-brand-mid,#8F4DEE)]/30 outline-none transition hover:shadow-[var(--cord-brand-mid,#8F4DEE)]/50 focus-visible:ring-3 focus-visible:ring-[var(--cord-brand-2,#B842EC)]/50 disabled:opacity-80"
             >
               <span aria-hidden className="cord-sheen pointer-events-none absolute inset-0" />
               {busy === (primary.create ? "create" : "login") ? (
@@ -126,12 +126,12 @@ export function CordHero({
               type="button"
               onClick={() => start(secondary.create)}
               disabled={busy !== null}
-              className="flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-[#8F4DEE]/35 bg-[#8F4DEE]/[0.07] px-4 text-sm font-medium outline-none transition hover:border-[#8F4DEE]/60 hover:bg-[#8F4DEE]/[0.12] focus-visible:ring-3 focus-visible:ring-[#B842EC]/40 disabled:opacity-70"
+              className="flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-[var(--cord-brand-mid,#8F4DEE)]/35 bg-[var(--cord-brand-mid,#8F4DEE)]/[0.07] px-4 text-sm font-medium outline-none transition hover:border-[var(--cord-brand-mid,#8F4DEE)]/60 hover:bg-[var(--cord-brand-mid,#8F4DEE)]/[0.12] focus-visible:ring-3 focus-visible:ring-[var(--cord-brand-2,#B842EC)]/40 disabled:opacity-70"
             >
               {busy === (secondary.create ? "create" : "login") ? (
                 <Loader2 className="size-4 animate-spin" />
               ) : (
-                <secondary.Icon className="size-4 text-[#B09AF8]" />
+                <secondary.Icon className="size-4 text-[var(--cord-brand-text,#B09AF8)]" />
               )}
               {secondary.label}
             </button>
@@ -151,7 +151,7 @@ export function CordHero({
                 transition={{ duration: 0.4, ease: EASE, delay: 0.3 + i * 0.07 }}
                 className="flex items-center gap-2 text-xs text-muted-foreground"
               >
-                <Icon className="size-3.5 shrink-0 text-[#A58BF7]" />
+                <Icon className="size-3.5 shrink-0 text-[var(--cord-brand-text,#A58BF7)]" />
                 {text}
               </motion.li>
             ))}
@@ -173,7 +173,7 @@ export function CordRedirecting({ create = false }: { create?: boolean }) {
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute left-1/2 top-1/2 size-80 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-br from-[#6E58F0]/30 to-[#B842EC]/30 blur-3xl"
+        className="pointer-events-none absolute left-1/2 top-1/2 size-80 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-br from-[var(--cord-brand-1,#6E58F0)]/30 to-[var(--cord-brand-2,#B842EC)]/30 blur-3xl"
       />
       <motion.div
         initial={reduce ? false : { scale: 0.8, opacity: 0 }}
@@ -184,13 +184,13 @@ export function CordRedirecting({ create = false }: { create?: boolean }) {
         <svg aria-hidden viewBox="0 0 96 96" className="cord-orbit absolute inset-0 size-full">
           <defs>
             <linearGradient id="cord-ring" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#6E58F0" />
-              <stop offset="1" stopColor="#B842EC" stopOpacity="0" />
+              <stop offset="0" stopColor="var(--cord-brand-1, #6E58F0)" />
+              <stop offset="1" stopColor="var(--cord-brand-2, #B842EC)" stopOpacity="0" />
             </linearGradient>
           </defs>
           <circle cx="48" cy="48" r="44" fill="none" stroke="url(#cord-ring)" strokeWidth="3" strokeLinecap="round" strokeDasharray="200 80" />
         </svg>
-        <CordLogo className="size-14 rounded-2xl shadow-lg shadow-[#8F4DEE]/40 ring-1 ring-white/20" />
+        <CordLogo className="size-14 rounded-2xl shadow-lg shadow-[var(--cord-brand-mid,#8F4DEE)]/40 ring-1 ring-white/20" />
       </motion.div>
       <motion.div
         initial={reduce ? false : { opacity: 0, y: 8 }}

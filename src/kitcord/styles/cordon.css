@@ -1,0 +1,209 @@
+@import "@fontsource-variable/familjen-grotesk";
+
+/* Le design « Cordon », en test. Actif seulement quand <html> porte data-cord-look="jour" ou
+   "nuit" (voir peau-neuve.ts) : sans cet attribut, rien ici ne s'applique. */
+
+html[data-cord-look] {
+  --cord-font-display: "Familjen Grotesk Variable", "Instrument Sans Variable", system-ui, sans-serif;
+  --cord-cuivre: #97491a;
+  --cord-sable: #e3d3bf;
+  --cord-ivoire: #fdfbf8;
+  --cord-encre: #1f1916;
+  --cord-caramel: #c98f5a;
+
+  /* Les teintes violettes de Tailwind, posées çà et là dans les apps, suivent la palette. */
+  --color-violet-300: #e0a777;
+  --color-violet-400: #d98a4e;
+  --color-violet-500: #b4601f;
+  --color-violet-600: #97491a;
+  --color-indigo-300: #e0b88f;
+  --color-indigo-400: #c98f5a;
+  --color-indigo-500: #a5531e;
+  --color-indigo-600: #97491a;
+  --color-fuchsia-300: #e6bd95;
+  --color-fuchsia-400: #d39a66;
+  --color-fuchsia-500: #b06a2e;
+  --color-fuchsia-600: #97491a;
+  --color-purple-400: #d98a4e;
+  --color-purple-500: #b4601f;
+  --color-purple-600: #97491a;
+}
+
+html[data-cord-look="nuit"] {
+  --cord-ink: #1a1512;
+  --cord-ink-2: #251d18;
+  --cord-text: #f7efe5;
+  --cord-dim: #bda993;
+  --cord-faint: #93806d;
+  --cord-line: #ffecd614;
+  --cord-line-strong: #ffecd62b;
+  --cord-light-core: #f3dcc2;
+  --cord-light-mid: #d98a4e;
+  --cord-light-warm: #e8b98c;
+  --cord-on-light: #1a1512;
+}
+
+html[data-cord-look="jour"] {
+  color-scheme: light;
+  --cord-ink: #e3d3bf;
+  --cord-ink-2: #fdfbf8;
+  --cord-text: #1f1916;
+  --cord-dim: #5a4839;
+  --cord-faint: #6d5947;
+  --cord-line: #1f191614;
+  --cord-line-strong: #1f191630;
+  --cord-light-core: #8a4015;
+  --cord-light-mid: #97491a;
+  --cord-light-warm: #a5531e;
+  --cord-on-light: #fffaf4;
+
+  --cord-glass-tint: color-mix(in srgb, #fdfbf8 78%, transparent);
+  --cord-glass-sheen: linear-gradient(180deg, rgb(255 255 255 / 0.4), rgb(255 255 255 / 0));
+
+  --color-violet-300: #97491a;
+  --color-violet-400: #97491a;
+  --color-indigo-300: #97491a;
+  --color-indigo-400: #97491a;
+  --color-fuchsia-300: #8a4015;
+  --color-fuchsia-400: #8a4015;
+  --color-purple-400: #97491a;
+  /* Les couleurs claires pensées pour un fond noir, foncées pour rester lisibles sur l'ivoire. */
+  --color-emerald-300: #2f6b46;
+  --color-emerald-400: #2f6b46;
+  --color-sky-300: #2b6079;
+  --color-sky-400: #2b6079;
+  --color-amber-300: #855400;
+  --color-amber-400: #855400;
+  --color-rose-300: #a63a3f;
+  --color-rose-400: #a63a3f;
+  --color-red-300: #a8352a;
+  --color-red-400: #a8352a;
+  --color-pink-400: #a03d62;
+  --color-cyan-300: #1f6470;
+  --color-cyan-400: #1f6470;
+  --color-blue-300: #2f5a8f;
+  --color-blue-400: #2f5a8f;
+  --color-teal-300: #22665c;
+  --color-teal-400: #22665c;
+  --color-green-300: #2f6b46;
+  --color-green-400: #2f6b46;
+  --color-orange-300: #97491a;
+  --color-orange-400: #97491a;
+  --color-yellow-300: #7d5a00;
+  --color-yellow-400: #7d5a00;
+  --color-zinc-300: #5a4839;
+  --color-zinc-400: #5a4839;
+}
+
+/* Pas de lumière ni d'étincelles : c'est la couleur franche qui porte la page. */
+html[data-cord-look] :is(.cord-glow, .cord-sparks, .cord-spot) {
+  display: none;
+}
+
+html[data-cord-look] .cord-accent {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: var(--cord-light-mid);
+  animation: none;
+}
+
+html[data-cord-look="jour"]
+  :is(
+    .cord-glass,
+    .cord-topbar,
+    .cord-search-field,
+    .cord-results,
+    .cord-note,
+    .cord-button:not([data-primary]),
+    .cord-menu-panel,
+    .cord-menu-button
+  ) {
+  box-shadow: 0 0 0 1px rgb(31 25 22 / 0.05), 0 16px 36px -26px rgb(74 40 16 / 0.55);
+}
+html[data-cord-look="jour"]
+  :is(
+    .cord-glass,
+    .cord-topbar,
+    .cord-search-field,
+    .cord-results,
+    .cord-note,
+    .cord-button:not([data-primary]),
+    .cord-menu-panel,
+    .cord-menu-button
+  )::before {
+  display: none;
+}
+
+html[data-cord-look] .cord-button {
+  border-radius: 14px;
+}
+html[data-cord-look] .cord-button[data-primary] {
+  color: var(--cord-on-light);
+  box-shadow: none;
+}
+html[data-cord-look="jour"] .cord-button[data-primary]:hover {
+  background: #743410;
+}
+html[data-cord-look="nuit"] .cord-button[data-primary]:hover {
+  background: #fff1e0;
+}
+html[data-cord-look] .cord-button[data-primary]::after {
+  display: none;
+}
+
+/* ───────── Le cordon ─────────
+   Posé en image de fond : rien n'est téléchargé tant que le design n'est pas accepté. */
+
+.cord-tresse {
+  display: none;
+}
+html[data-cord-look] .cord-tresse {
+  display: block;
+  pointer-events: none;
+  background: url("/cordon/suite.webp") center / 100% auto no-repeat;
+}
+
+/* Les logos : <img data-cord-logo="drivecord"> garde sa taille, on change seulement ce qu'il montre. */
+html[data-cord-look] img[data-cord-logo] {
+  object-position: -9999px 0;
+  background: var(--cord-logo) center / cover no-repeat;
+}
+html[data-cord-look] img[data-cord-logo="drivecord"] {
+  --cord-logo: url("/cordon/drivecord.webp");
+}
+html[data-cord-look] img[data-cord-logo="cordsuite"] {
+  --cord-logo: url("/cordon/cordsuite.webp");
+}
+html[data-cord-look] img[data-cord-logo="passcord"] {
+  --cord-logo: url("/cordon/passcord.webp");
+}
+html[data-cord-look] img[data-cord-logo="cordlauncher"] {
+  --cord-logo: url("/cordon/cordlauncher.webp");
+}
+html[data-cord-look] img[data-cord-logo="sharecord"] {
+  --cord-logo: url("/cordon/sharecord.webp");
+}
+html[data-cord-look] img[data-cord-logo="tunecord"] {
+  --cord-logo: url("/cordon/tunecord.webp");
+}
+html[data-cord-look] img[data-cord-logo="notecord"] {
+  --cord-logo: url("/cordon/notecord.webp");
+}
+html[data-cord-look] img[data-cord-logo="linkcord"] {
+  --cord-logo: url("/cordon/linkcord.webp");
+}
+html[data-cord-look] img[data-cord-logo="bentocord"] {
+  --cord-logo: url("/cordon/bentocord.webp");
+}
+html[data-cord-look] img[data-cord-logo="gocord"] {
+  --cord-logo: url("/cordon/gocord.webp");
+}
+html[data-cord-look] img[data-cord-logo="quizcord"] {
+  --cord-logo: url("/cordon/quizcord.webp");
+}
+html[data-cord-look] img[data-cord-logo="budgetcord"] {
+  --cord-logo: url("/cordon/budgetcord.webp");
+}
+html[data-cord-look] img[data-cord-logo="cord"] {
+  --cord-logo: url("/cordon/cordsuite.webp");
+}

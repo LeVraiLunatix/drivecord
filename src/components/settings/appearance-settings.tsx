@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import { toast } from "sonner";
 import { Check, ImagePlus, Palette, RotateCcw, Trash2 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -16,6 +17,7 @@ import {
   useBgImage,
   type Appearance,
 } from "@/lib/appearance";
+import { LookChooser } from "@/kitcord";
 import { BackgroundLayer } from "@/components/drive/drive-backdrop";
 
 /**
@@ -66,6 +68,14 @@ export function AppearanceSettings() {
         </p>
       </CardHeader>
       <CardContent className="space-y-9">
+        <div className="space-y-3">
+          <LookChooser />
+          <p className="text-sm text-muted-foreground">
+            Les modes Cordon sont en phase de test jusqu&apos;au 31 janvier. Avec eux, le fond et la couleur choisis plus bas sont mis de côté.{" "}
+            <Link href="/peau-neuve" className="font-medium text-foreground underline underline-offset-4">Voter et voir les résultats</Link>
+          </p>
+        </div>
+
         <Preview a={a} image={image} />
 
         {/* ── Fond ─────────────────────────────────────────────────────── */}
