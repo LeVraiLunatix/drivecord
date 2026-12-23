@@ -30,6 +30,7 @@ html[data-cord-look] {
 }
 
 html[data-cord-look="nuit"] {
+  --cord-prose: #e2d5c5;
   --cord-ink: #1a1512;
   --cord-ink-2: #251d18;
   --cord-text: #f7efe5;
@@ -45,6 +46,7 @@ html[data-cord-look="nuit"] {
 
 html[data-cord-look="jour"] {
   color-scheme: light;
+  --cord-prose: #3d3026;
   --cord-ink: #e3d3bf;
   --cord-ink-2: #fdfbf8;
   --cord-text: #1f1916;
